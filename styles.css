@@ -1,29 +1,47 @@
-/* NDCM V7 - photo framing adjustment ONLY.
-   Append to the END of the existing styles.css.
-   Preserves the original carousel heights, headings, buttons and form styling. */
-
-/* Use the full carousel dimensions already defined by the original stylesheet. */
+/* NDCM V7: Restore original large carousel and improve photo framing.
+   Paste this at the VERY END of the existing styles.css.
+   All other website styles, including form styling, remain unchanged. */
+.carousel {
+  height: min(760px, calc(100svh - 92px));
+  min-height: 520px;
+  max-height: none;
+}
 .carousel .slide {
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center center;
 }
-
-/* Each photo receives its own focal point. */
-.carousel .slide:nth-of-type(1) {
-  background-position: 50% 48%; /* church exterior */
+.carousel .slide:nth-of-type(1) { background-position: 50% 48%; } /* exterior */
+.carousel .slide:nth-of-type(2) { background-position: 50% 38%; } /* worship */
+.carousel .slide:nth-of-type(3) { background-position: 50% 30%; } /* leadership */
+.carousel .slide:nth-of-type(4) { background-position: 50% 35%; } /* message */
+.carousel .shade {
+  padding: 7% 8%;
+  background: linear-gradient(90deg,rgba(2,20,49,.96),rgba(3,36,76,.74) 48%,rgba(3,36,76,.12));
 }
-.carousel .slide:nth-of-type(2) {
-  background-position: 50% 38%; /* worship */
+.carousel .shade h1, .carousel .shade h2 {
+  font-size: clamp(3rem,7vw,6.5rem);
+  line-height: .98;
+  letter-spacing: -2px;
+  margin: 20px 0;
 }
-.carousel .slide:nth-of-type(3) {
-  background-position: 50% 30%; /* leadership */
-}
-.carousel .slide:nth-of-type(4) {
-  background-position: 50% 35%; /* message */
-}
-
+.carousel .shade p { font-size: clamp(16px,1.8vw,22px); line-height: 1.6; }
+.carousel .shade span { font-size: 12px; letter-spacing: 3px; }
+.carousel .btn { padding: 15px 22px; font-size: 13px; }
 @media (max-width: 800px) {
+  .carousel { height: 680px; min-height: 520px; }
+  .carousel .shade {
+    padding: 80px 55px;
+    background: linear-gradient(90deg,#031c40ee,#031c4099);
+  }
+  .carousel .shade h1, .carousel .shade h2 {
+    font-size: clamp(2.6rem,10vw,4.5rem);
+    line-height: .98;
+    margin: 20px 0;
+  }
+  .carousel .shade p { font-size: clamp(16px,1.8vw,22px); line-height: 1.6; }
+  .carousel .shade span { font-size: 12px; letter-spacing: 3px; }
+  .carousel .btn { padding: 15px 22px; font-size: 13px; }
   .carousel .slide:nth-of-type(1) { background-position: 55% 48%; }
   .carousel .slide:nth-of-type(2) { background-position: 53% 38%; }
   .carousel .slide:nth-of-type(3) { background-position: 55% 30%; }
